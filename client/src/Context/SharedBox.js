@@ -145,7 +145,7 @@ function SharedBoxProvider({ children }) {
   };
 
 
-  // Remove a favorite from the database
+ 
   const handleRemoveFavorite = async (recipe) => {
 
     const token = localStorage.getItem("token");
