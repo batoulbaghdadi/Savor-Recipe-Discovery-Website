@@ -9,6 +9,8 @@ import axios from "axios";
 
 export const SharedBox = createContext();
 
+const API_URL = "https://savor-recipe-discovery-website.onrender.com";
+
 function SharedBoxProvider({ children }) {
 
   const [recipes, setRecipes] = useState([]);
@@ -18,7 +20,7 @@ function SharedBoxProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Convert database recipe data into the format used by React
+  
   const formatRecipe = (recipe) => ({
     ...recipe,
     prepTime: recipe.prep_time,
@@ -41,7 +43,7 @@ function SharedBoxProvider({ children }) {
   // Fetch all recipes
   useEffect(() => {
 
-    fetch("http://localhost:5000/api/recipes")
+    fetch(`${API_URL}/api/recipes`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch recipes");
@@ -62,26 +64,25 @@ function SharedBoxProvider({ children }) {
   }, []);
 
 
-  // Load favorites belonging to the logged-in user
+ 
   useEffect(() => {
 
     const loadFavorites = async () => {
 
       const token = localStorage.getItem("token");
 
-      // Guests have no favorites
       if (!token) {
         setFavorites([]);
         return;
       }
 
-      // Clear previous favorites before loading the current user's
+     
       setFavorites([]);
 
       try {
 
         const response = await axios.get(
-          "http://localhost:5000/api/favorites",
+          `${API_URL}/api/favorites`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -120,7 +121,7 @@ function SharedBoxProvider({ children }) {
     }
 
     const response = await axios.post(
-      "http://localhost:5000/api/favorites",
+      `${API_URL}/api/favorites`,
       {
         recipeId: recipe.id
       },
@@ -155,7 +156,7 @@ function SharedBoxProvider({ children }) {
     }
 
     await axios.delete(
-      `http://localhost:5000/api/favorites/${recipe.id}`,
+      `${API_URL}/api/favorites/${recipe.id}`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -196,4 +197,5 @@ function SharedBoxProvider({ children }) {
 }
 
 export default SharedBoxProvider;
+
 
