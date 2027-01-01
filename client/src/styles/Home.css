@@ -1,0 +1,286 @@
+/* Home.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #F9F6EE;
+  font-family: 'DM Sans', sans-serif;
+  color: #2C3E2D;
+}
+
+.home-container {
+  background-color: #F9F6EE;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* --- Subtle Text Greeting --- */
+/* --- Subtle Text Greeting --- */
+.home-greeting {
+  width: 100%;
+  max-width: 1250px;
+  padding: 28px 20px 0;
+  margin-bottom: -10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Keeps h2 and p strictly on the left */
+  text-align: left;        /* Overrides any global center alignment */
+  gap: 2px;
+  animation: greetingFade 0.4s ease;
+}
+
+.home-greeting h2 {
+  font-family: 'DM Sans', 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2C3E2D;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  text-align: left;
+}
+
+.home-greeting h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #7FAF72;
+  flex-shrink: 0;
+}
+
+.home-greeting p {
+  font-family: 'DM Sans', 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: #556B53;
+  padding-left: 16px;
+  margin: 0;
+  text-align: left;
+}
+@keyframes greetingFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- SPLIT HERO SECTION --- */
+.hero-split-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1250px;
+  width: 100%;
+  min-height: calc(88vh - 80px);
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+.hero-text-side {
+  flex: 1.1;
+  text-align: left;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #556B53;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 14px;
+}
+
+.hero-badge::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  background-color: #7FAF72;
+}
+
+.hero-heading-main {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  font-weight: 700;
+  color: #2C3E2D;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+
+.hero-heading-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #556B53;
+  line-height: 1.65;
+  margin-bottom: 30px;
+  max-width: 500px;
+}
+
+.hero-image-side {
+  flex: 1.2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-side-img {
+  width: 100%;
+  max-width: 560px;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(44, 62, 45, 0.15);
+  transition: transform 0.4s ease;
+}
+
+.hero-side-img:hover {
+  transform: scale(1.02);
+}
+
+/* --- BUTTON STYLING --- */
+.btn {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 36px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary-home {
+  background-color: #7FAF72;
+  color: #FFFFFF;
+  box-shadow: 0 6px 15px rgba(127, 175, 114, 0.3);
+}
+
+.btn-primary-home:hover {
+  background-color: #2C3E2D;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- JOIN / ACCOUNT CARD SECTION --- */
+.join-section {
+  text-align: center;
+  background-color: #FFFFFF;
+  padding: 48px 42px;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(44, 62, 45, 0.08);
+  max-width: 560px;
+  width: 90%;
+  margin: 80px auto;
+  border: 1px solid #EAE5D9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.join-section h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.05rem;
+  font-weight: 700;
+  color: #2C3E2D;
+  margin-bottom: 10px;
+}
+
+.join-section p {
+  font-family: 'DM Sans', sans-serif;
+  color: #556B53;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-bottom: 26px;
+  max-width: 400px;
+}
+
+.btn-account {
+  background-color: #7FAF72;
+  color: #FFFFFF;
+  width: 100%;
+  max-width: 290px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 14px rgba(127, 175, 114, 0.25);
+}
+
+.btn-account:hover {
+  background-color: #2C3E2D;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.login-prompt {
+  font-size: 0.92rem;
+  color: #666;
+}
+
+.login-link {
+  color: #556B53;
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 4px;
+  border-bottom: 1.5px solid #7FAF72;
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.login-link:hover {
+  color: #2C3E2D;
+  border-color: #2C3E2D;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+  .hero-split-section {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 30px;
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .hero-text-side {
+    text-align: center;
+  }
+
+  .hero-heading-sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-side-img {
+    height: 360px;
+    max-width: 100%;
+  }
+
+  .join-section {
+    padding: 38px 24px;
+    margin: 50px auto;
+  }
+}

@@ -1,0 +1,178 @@
+/* NavBar.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap');
+
+.navbar {
+  background-color: #7FAF72;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 60px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 8px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.navbar-logo-link:hover {
+  transform: scale(1.03);
+}
+
+.navbar-logo-img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.navbar-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 2px; /* Pulls AVOR closer to the S image */
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
+.navbar-logo-text {
+  font-family: 'Fraunces', Georgia, serif;
+ font-size: 1.85rem;
+  font-weight: 700;
+  font-style: normal;
+  color: #FFF9F2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  position: relative;
+  color: #FFF9F2;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  transition: color 0.2s ease-in-out;
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #FFF9F2;
+  transition: width 0.25s ease;
+}
+
+.nav-item:hover {
+  color: #2C3E2D;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+  background-color: #2C3E2D;
+}
+
+/* Navbar Logout Button */
+button.nav-item {
+  background-color: rgba(255, 249, 242, 0.16);
+  border: 1px solid rgba(255, 249, 242, 0.55);
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+button.nav-item::after {
+  display: none;
+}
+
+button.nav-item:hover {
+  background-color: #2C3E2D;
+  border-color: #2C3E2D;
+  color: #FFF9F2;
+  transform: translateY(-1px);
+}
+
+/* Navbar Login / Account Pill Button */
+.nav-account-btn {
+  background-color: #FFF9F2;
+  color: #2C3E2D;
+  text-decoration: none;
+  border: 1.5px solid #FFF9F2;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-account-btn:hover {
+  background-color: #2C3E2D;
+  border-color: #2C3E2D;
+  color: #FFF9F2;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .navbar-links {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .navbar-logo-img {
+    height: 38px;
+  }
+
+  .navbar-logo-text {
+    font-size: 1.7rem;
+  }
+
+  .nav-item {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-links {
+    gap: 12px;
+  }
+
+  .nav-item {
+    font-size: 0.75rem;
+  }
+}
