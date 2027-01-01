@@ -33,7 +33,7 @@ function About() {
       setSending(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/contact",
+        "https://savor-recipe-discovery-website.onrender.com/api/contact",
         {
           name: name.trim(),
           email: email.trim(),

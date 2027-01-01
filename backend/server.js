@@ -1,9 +1,8 @@
-
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import db from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
-import "dotenv/config";
 import authMiddleware from "./middleware/authMiddleware.js";
 import adminMiddleware from "./middleware/adminMiddleware.js";
 import recipeRoutes from "./routes/recipeRoutes.js";
@@ -53,7 +52,7 @@ app.get("/api/auth/profile", authMiddleware, (req, res) => {
         user: req.user
     });
 });
-const PORT = process.env.PORT || 5000;;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`Savor server running on port ${PORT}`);
