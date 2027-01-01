@@ -1,0 +1,150 @@
+
+.admin-recipes {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    color: #344C3B;
+}
+
+.admin-recipes h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.admin-recipes > p {
+    color: #718B68;
+    margin-bottom: 35px;
+}
+
+.admin-recipe-form {
+    background: #FFF9F2;
+    border: 1px solid #e5eadf;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-recipe-form h2 {
+    margin: 0 0 10px;
+}
+
+.admin-recipe-form input,
+.admin-recipe-form select,
+.admin-recipe-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #dce4d6;
+    border-radius: 9px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    color: #344C3B;
+    outline: none;
+}
+
+.admin-recipe-form input:focus,
+.admin-recipe-form select:focus,
+.admin-recipe-form textarea:focus {
+    border-color: #7FAF72;
+}
+
+.admin-recipe-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.admin-recipe-form label {
+    font-weight: 600;
+    margin-bottom: -8px;
+}
+
+.admin-recipe-form button,
+.admin-recipe-item button {
+    background: #7FAF72;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.admin-recipe-form button:hover,
+.admin-recipe-item button:hover {
+    background: #5f8e55;
+}
+
+.admin-recipe-form button[type="button"] {
+    background: #e6e9e1;
+    color: #344C3B;
+}
+
+.admin-recipe-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.admin-recipe-item {
+    background: white;
+    border: 1px solid #e5eadf;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-recipe-item h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+}
+
+.admin-recipe-item p {
+    margin: 0;
+    color: #718B68;
+    font-size: 14px;
+}
+
+.admin-recipe-item button {
+    padding: 9px 18px;
+}
+
+@media (max-width: 700px) {
+    .admin-recipes {
+        padding: 18px;
+        margin: 25px auto;
+    }
+
+    .admin-recipe-list {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-recipe-form {
+        padding: 20px;
+    }
+}
+
+.admin-recipe-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.admin-recipe-actions button {
+    padding: 9px 16px;
+}
+
+.admin-recipe-actions .delete-recipe-btn {
+    background: #c96c61;
+}
+
+.admin-recipe-actions .delete-recipe-btn:hover {
+    background: #a94f45;
+}

@@ -9,14 +9,14 @@ import RecipeControl from './pages/RecipeControl';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import RecipeDisplay from './pages/RecipeDisplay';
-
+import AdminRecipes from './pages/AdminRecipes';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 
 import SharedBoxProvider from "./Context/SharedBox";
 
 import './App.css';
-
+import Account from './pages/Account';
 function App() {
 
   useEffect(() => {
@@ -35,9 +35,9 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
-
+             <Route path="/account" element={<Account />} />
             <Route path="/Favorites" element={<Favorites />} />
-
+            <Route path="/admin" element={<AdminRecipes />} />
             <Route path="/RecipeDisplay" element={<RecipeDisplay />} />
 
             <Route path="/recipes" element={<RecipeControl />} />

@@ -1,15 +1,26 @@
-import React, { useState } from "react";
+
+import { useState, useContext } from "react";
+import { SharedBox } from "../Context/SharedBox";
 import RecipeCard from "./RecipeCards";
-import recipes from "../Module/Recipes";
 import "../styles/RecipeDetails.css";
 
 function RecipeDetails() {
+
+  const { recipes, loading, error } = useContext(SharedBox);
+
   const [search, setSearch] = useState("");
 
-  // Filter recipes based on the search input
   const filteredRecipes = recipes.filter((recipe) =>
     recipe.name.toLowerCase().includes(search.toLowerCase())
   );
+
+  if (loading) {
+    return <p>Loading recipes...</p>;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
 
   return (
     <div className="recipes-page-container">
@@ -31,18 +42,20 @@ function RecipeDetails() {
       </div>
 
       <div className="recipe-details-container">
+
         {filteredRecipes.length > 0 ? (
           filteredRecipes.map((recipe) => (
             <RecipeCard
               key={recipe.id}
               recipe={recipe}
-               />
+            />
           ))
         ) : (
           <p className="no-recipes-found">
             No recipes found matching your search.
           </p>
         )}
+
       </div>
 
     </div>

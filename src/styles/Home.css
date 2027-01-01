@@ -1,5 +1,5 @@
 /* Home.css */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap');
 
 * {
   margin: 0;
@@ -9,7 +9,7 @@
 
 body {
   background-color: #F9F6EE;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   color: #2C3E2D;
 }
 
@@ -21,7 +21,65 @@ body {
   width: 100%;
 }
 
-/* --- SPLIT HERO SECTION (Takes full screen view on load) --- */
+/* --- Subtle Text Greeting --- */
+/* --- Subtle Text Greeting --- */
+.home-greeting {
+  width: 100%;
+  max-width: 1250px;
+  padding: 28px 20px 0;
+  margin-bottom: -10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Keeps h2 and p strictly on the left */
+  text-align: left;        /* Overrides any global center alignment */
+  gap: 2px;
+  animation: greetingFade 0.4s ease;
+}
+
+.home-greeting h2 {
+  font-family: 'DM Sans', 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2C3E2D;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  text-align: left;
+}
+
+.home-greeting h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #7FAF72;
+  flex-shrink: 0;
+}
+
+.home-greeting p {
+  font-family: 'DM Sans', 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: #556B53;
+  padding-left: 16px;
+  margin: 0;
+  text-align: left;
+}
+@keyframes greetingFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- SPLIT HERO SECTION --- */
 .hero-split-section {
   display: flex;
   align-items: center;
@@ -29,9 +87,9 @@ body {
   gap: 60px;
   max-width: 1250px;
   width: 100%;
-  min-height: calc(90vh - 80px); /* Fills the screen nicely */
+  min-height: calc(88vh - 80px);
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 28px 20px 40px;
 }
 
 .hero-text-side {
@@ -43,43 +101,43 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: #556B53;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.16em;
   margin-bottom: 14px;
-  background: none;
-  padding: 0;
 }
 
-/* Creates a neat little green accent dash before the text */
 .hero-badge::before {
   content: "";
   display: inline-block;
-  width: 25px;
+  width: 26px;
   height: 2px;
   background-color: #7FAF72;
 }
+
 .hero-heading-main {
-  font-size: 3.5rem;
-  font-weight: 800;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  font-weight: 700;
   color: #2C3E2D;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  line-height: 1.15;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
   margin-bottom: 16px;
 }
 
 .hero-heading-sub {
-  font-size: 1.1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
   font-weight: 400;
   color: #556B53;
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 30px;
+  max-width: 500px;
 }
 
-/* Larger Image Side */
 .hero-image-side {
   flex: 1.2;
   display: flex;
@@ -89,8 +147,8 @@ body {
 
 .hero-side-img {
   width: 100%;
-  max-width: 560px; /* Made larger */
-  height: 500px;    /* Made taller */
+  max-width: 560px;
+  height: 500px;
   object-fit: cover;
   border-radius: 28px;
   box-shadow: 0 20px 40px rgba(44, 62, 45, 0.15);
@@ -109,8 +167,10 @@ body {
   display: inline-block;
   border-radius: 100px;
   transition: all 0.3s ease;
-  font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
   font-weight: 600;
+  letter-spacing: 0.1em;
   cursor: pointer;
   border: none;
 }
@@ -127,38 +187,46 @@ body {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* --- JOIN / ACCOUNT SECTION (Pushed down with spacing to require scrolling) --- */
+/* --- JOIN / ACCOUNT CARD SECTION --- */
 .join-section {
   text-align: center;
   background-color: #FFFFFF;
-  padding: 50px 40px;
+  padding: 48px 42px;
   border-radius: 24px;
   box-shadow: 0 12px 30px rgba(44, 62, 45, 0.08);
-  max-width: 580px;
+  max-width: 560px;
   width: 90%;
-  margin: 100px auto 80px auto; /* Creates a large gap so it's hidden below the fold until you scroll */
+  margin: 80px auto;
   border: 1px solid #EAE5D9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .join-section h3 {
-  font-size: 2rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.05rem;
+  font-weight: 700;
   color: #2C3E2D;
   margin-bottom: 10px;
-  font-weight: 700;
 }
 
 .join-section p {
+  font-family: 'DM Sans', sans-serif;
   color: #556B53;
-  font-size: 1rem;
-  margin-bottom: 28px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-bottom: 26px;
+  max-width: 400px;
 }
 
 .btn-account {
   background-color: #7FAF72;
   color: #FFFFFF;
   width: 100%;
-  max-width: 280px;
+  max-width: 290px;
   margin-bottom: 18px;
+  box-shadow: 0 6px 14px rgba(127, 175, 114, 0.25);
 }
 
 .btn-account:hover {
@@ -168,19 +236,23 @@ body {
 }
 
 .login-prompt {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: #666;
 }
 
 .login-link {
-  color: #7FAF72;
+  color: #556B53;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   margin-left: 4px;
+  border-bottom: 1.5px solid #7FAF72;
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .login-link:hover {
-  text-decoration: underline;
+  color: #2C3E2D;
+  border-color: #2C3E2D;
 }
 
 /* Mobile Responsiveness */
@@ -197,8 +269,9 @@ body {
     text-align: center;
   }
 
-  .hero-heading-main {
-    font-size: 2.5rem;
+  .hero-heading-sub {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero-side-img {
@@ -207,6 +280,7 @@ body {
   }
 
   .join-section {
+    padding: 38px 24px;
     margin: 50px auto;
   }
 }
