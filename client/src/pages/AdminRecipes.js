@@ -39,7 +39,7 @@ function AdminRecipes() {
 
     const fetchRecipes = async () => {
         try {
-            const response = await axios.get("https://savor-recipe-discovery-website.onrender.com/api/recipes");
+            const response = await axios.get("https://savor-backend-bugq.onrender.com/api/recipes");
             setRecipes(response.data);
         } catch (error) {
             setMessage("Could not load recipes.");
@@ -75,7 +75,7 @@ function AdminRecipes() {
         try {
             if (editingId) {
                 await axios.put(
-                    `https://savor-recipe-discovery-website.onrender.com/api/recipes/${editingId}`,
+                    `https://savor-backend-bugq.onrender.com/api/recipes/${editingId}`,
                     recipeData,
                     {
                         headers: { Authorization: `Bearer ${token}` }
@@ -85,7 +85,7 @@ function AdminRecipes() {
                 setMessage("Recipe updated successfully!");
             } else {
                 await axios.post(
-                    "https://savor-recipe-discovery-website.onrender.com/api/recipes",
+                    "https://savor-backend-bugq.onrender.com/api/recipes",
                     recipeData,
                     {
                         headers: { Authorization: `Bearer ${token}` }
@@ -153,7 +153,7 @@ const handleDelete = async (recipe) => {
 
     try {
         await axios.delete(
-            `https://savor-recipe-discovery-website.onrender.com/api/recipes/${recipe.id}`,
+            `https://savor-backend-bugq.onrender.com/api/recipes/${recipe.id}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`

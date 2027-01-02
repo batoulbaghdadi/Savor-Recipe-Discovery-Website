@@ -37,7 +37,7 @@ function Signup() {
       setLoading(true);
 
     const response = await axios.post(
-  "https://savor-recipe-discovery-website.onrender.com/api/auth/signup",
+  "https://savor-backend-bugq.onrender.com/api/auth/signup",
   {
     username,
     email,

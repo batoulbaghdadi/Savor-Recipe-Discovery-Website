@@ -26,7 +26,7 @@ function Login() {
       setLoading(true);
 
       const response = await axios.post(
-        "https://savor-recipe-discovery-website.onrender.com/api/auth/login",
+        "https://savor-backend-bugq.onrender.com/api/auth/login",
         {
           email,
           password

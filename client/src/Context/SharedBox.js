@@ -9,7 +9,7 @@ import axios from "axios";
 
 export const SharedBox = createContext();
 
-const API_URL = "https://savor-recipe-discovery-website.onrender.com";
+const API_URL = "https://savor-backend-bugq.onrender.com";
 
 function SharedBoxProvider({ children }) {
 
